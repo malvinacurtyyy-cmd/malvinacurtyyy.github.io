@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madison Raay</title>
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:title" content="Madison Raay 🔥" />
+  <meta property="og:description" content="Retrouve-moi sur tous mes réseaux 💋" />
+  <meta property="og:image" content="https://i.postimg.cc/522HQZ9W/telecharger.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://madisonraay.com/86" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://i.postimg.cc/522HQZ9W/telecharger.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Sora', sans-serif;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* ── BG ── */
+    #bg {
+      position: fixed;
+      inset: 0;
+      background: url('https://i.postimg.cc/522HQZ9W/telecharger.jpg') center/cover no-repeat;
+      cursor: pointer;
+      z-index: 0;
+      transform: scale(1.08);
+      transition: transform 1.2s cubic-bezier(.25,.46,.45,.94);
+    }
+    #bg.loaded { transform: scale(1); }
+    #bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,.98) 0%,
+        rgba(0,0,0,.65) 45%,
+        rgba(0,0,0,.15) 100%
+      );
+    }
+
+    /* ripple */
+    .ripple {
+      position: fixed;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(255,255,255,.12);
+      animation: ripple .7s ease-out forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes ripple { to { transform: scale(5); opacity: 0; } }
+
+    /* ── PAGE ── */
+    .page {
+      position: relative;
+      z-index: 10;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .page::-webkit-scrollbar { display: none; }
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 20px 44px;
+    }
+
+    /* ── AVATAR ── */
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 18px;
+      animation: popIn .8s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn {
+      from { opacity:0; transform: scale(.5) translateY(20px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #1a1a1a url('https://i.postimg.cc/522HQZ9W/telecharger.jpg') center/cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar-border {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(#ff3cac, #784ba0, #2b86c5, #ff3cac);
+      animation: spin 3s linear infinite;
+      z-index: 0;
+    }
+    .avatar-border::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: #000;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── NAME ── */
+    .name {
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1.5px;
+      text-align: center;
+      line-height: 1;
+      animation: fadeUp .6s .15s both;
+    }
+    .name .accent {
+      background: linear-gradient(90deg, #ff3cac, #784ba0, #2b86c5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bio {
+      margin: 8px 0 32px;
+      font-size: .78rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.38);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      animation: fadeUp .6s .25s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── BUTTONS ── */
+    .socials {
+      width: min(390px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      color: #fff;
+      text-decoration: none;
+      overflow: hidden;
+      transition: background .2s, border-color .2s, transform .18s;
+      animation: fadeUp .5s both;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .3s;
+      border-radius: inherit;
+    }
+    .btn.tt::after   { background: linear-gradient(135deg,rgba(105,201,208,.08),transparent 60%); }
+    .btn.of::after   { background: linear-gradient(135deg,rgba(0,175,240,.1),transparent 60%); }
+    .btn.snap::after { background: linear-gradient(135deg,rgba(255,252,0,.1),transparent 60%); }
+    .btn.tw::after   { background: linear-gradient(135deg,rgba(255,255,255,.07),transparent 60%); }
+    .btn.tele::after { background: linear-gradient(135deg,rgba(44,165,224,.1),transparent 60%); }
+    .btn.wa::after   { background: linear-gradient(135deg,rgba(37,211,102,.1),transparent 60%); }
+
+    .btn:hover::after, .btn:focus::after { opacity: 1; }
+    .btn:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.2);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .btn:active { transform: scale(.96) !important; }
+
+    .btn:nth-child(1) { animation-delay:.35s }
+    .btn:nth-child(2) { animation-delay:.43s }
+    .btn:nth-child(3) { animation-delay:.51s }
+    .btn:nth-child(4) { animation-delay:.59s }
+    .btn:nth-child(5) { animation-delay:.67s }
+    .btn:nth-child(6) { animation-delay:.75s }
+
+    /* icon */
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    .btn:hover .icon { transform: rotate(-8deg) scale(1.12); }
+    .btn.tt   .icon { background: linear-gradient(145deg,#1a1a1a 0%,#69c9d0 100%); }
+    .btn.of   .icon { background: linear-gradient(145deg,#0085bb,#00aff0); }
+    .btn.snap .icon { background: #fffc00; }
+    .btn.tw   .icon { background: linear-gradient(145deg,#111,#333); }
+    .btn.tele .icon { background: linear-gradient(145deg,#1a7ab5,#2ca5e0); }
+    .btn.wa   .icon { background: linear-gradient(145deg,#128c7e,#25d366); }
+
+    .icon svg { width: 20px; height: 20px; fill: #fff; }
+    .btn.snap .icon svg { fill: #000; }
+
+    /* text */
+    .txt { flex: 1; min-width: 0; }
+    .txt-main { font-size: .9rem; font-weight: 600; color: #fff; }
+    .txt-sub   { font-size: .72rem; font-weight: 300; color: rgba(255,255,255,.32); margin-top: 1px; }
+
+    /* arrow */
+    .arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      color: rgba(255,255,255,.3);
+      flex-shrink: 0;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .btn:hover .arrow {
+      border-color: rgba(255,255,255,.35);
+      color: rgba(255,255,255,.8);
+      transform: rotate(-45deg);
+    }
+
+    /* footer */
+    .foot {
+      margin-top: 24px;
+      font-size: .68rem;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.18);
+      text-align: center;
+      animation: fadeUp .5s .85s both;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bg"></div>
+
+  <div class="page">
+    <div class="hero">
+
+      <div class="avatar-wrap">
+        <div class="avatar-border"></div>
+        <div class="avatar"></div>
+      </div>
+
+      <h1 class="name">Madison <span class="accent">Raay</span></h1>
+      <p class="bio">Follow me everywhere 💋</p>
+
+      <div class="socials">
+
+        <a class="btn wa" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">WhatsApp</div>
+            <div class="txt-sub">Click to join me →</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="btn of" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-13a5 5 0 1 0 0 10A5 5 0 0 0 12 7zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">OnlyFans</div>
+            <div class="txt-sub">Exclusive content — click here 🔞</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="btn snap" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12.02 2c-3.54 0-6.42 2.88-6.42 6.42 0 .24.01.48.04.71-.32.14-.66.22-1.01.22-.48 0-.9.2-1.2.52-.3.32-.43.76-.36 1.19.14.85.94 1.47 1.9 1.47.06 0 .11 0 .17-.01-.24.5-.52.97-.84 1.4-.08.1-.08.25 0 .36.26.36.95.65 2.67.91.1.53.32.99.8 1.28.38.23.84.28 1.29.23.44-.05.85-.19 1.23-.37.5-.25 1.04-.38 1.6-.38s1.1.13 1.6.38c.38.18.79.32 1.23.37.45.05.91 0 1.29-.23.48-.29.7-.75.8-1.28 1.72-.26 2.41-.55 2.67-.91.08-.11.08-.26 0-.36-.32-.43-.6-.9-.84-1.4.06.01.11.01.17.01.96 0 1.76-.62 1.9-1.47.07-.43-.06-.87-.36-1.19-.3-.32-.72-.52-1.2-.52-.35 0-.69-.08-1.01-.22.03-.23.04-.47.04-.71C18.44 4.88 15.56 2 12.02 2z"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">Snapchat</div>
+            <div class="txt-sub">Click to add me →</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="btn tw" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">X · Twitter</div>
+            <div class="txt-sub">Click to follow me →</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="btn tele" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">Telegram</div>
+            <div class="txt-sub">Click to join me →</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="btn tt" href="https://madisonraay.com/182" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>
+          </div>
+          <div class="txt">
+            <div class="txt-main">TikTok</div>
+            <div class="txt-sub">Click to follow me →</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+      </div>
+
+      <p class="foot">madisonraay.com/182</p>
+    </div>
+  </div>
+
+  <script>
+    // Smooth zoom-in on bg load
+    const bg = document.getElementById('bg');
+    const img = new Image();
+    img.onload = () => bg.classList.add('loaded');
+    img.src = bg.style.backgroundImage || getComputedStyle(bg).backgroundImage.replace(/url\(["']?|["']?\)/g,'');
+    setTimeout(() => bg.classList.add('loaded'), 200);
+
+    // Clic partout sauf sur les boutons → ouvre le lien
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.btn')) return;
+
+      const r = document.createElement('div');
+      r.className = 'ripple';
+      const s = Math.max(window.innerWidth, window.innerHeight) * 2.5;
+      Object.assign(r.style, {
+        width: s + 'px', height: s + 'px',
+        left: (e.clientX - s/2) + 'px',
+        top:  (e.clientY - s/2) + 'px'
+      });
+      document.body.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+
+      setTimeout(() => window.open('https://madisonraay.com/182', '_blank'), 120);
+    });
+
+    // Touch feedback
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('touchstart', () => b.style.transform = 'scale(.96)', { passive:true });
+      b.addEventListener('touchend',   () => b.style.transform = '', { passive:true });
+    });
+  </script>
+</body>
+</html>
